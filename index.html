@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>김다행 (휴다행) · 수석팀장 | (주)메타리치 그랑프리사업부 유성본부 하남지사</title>
+<meta name="description" content="휴~ 다행이다, 보험 들어서 다행이다. 보험설계사 김다행 수석팀장의 모바일 온라인 명함입니다. 카카오톡 상담 · 전화 · 연락처 저장.">
+<meta name="theme-color" content="#142D4E">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="김다행 (휴다행) · 수석팀장">
+<meta property="og:description" content="휴~ 다행이다, 보험 들어서 다행이다. 평소에는 유쾌하게, 내 보험에는 진지하게.">
+<meta property="og:url" content="https://hyudahaeng.github.io">
+<meta property="og:image" content="https://hyudahaeng.github.io/profile.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5 9 13v17c0 14 9.7 24 23 29 13.3-5 23-15 23-29V13L32 5z' fill='%23142D4E'/%3E%3Cpath d='M20 32l8.5 8.5L45 24' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#142D4E;
+    --navy-deep:#0C1F39;
+    --teal:#008C95;
+    --teal-bright:#218CB0;
+    --sky:#38bdf8;
+    --ivory:#FAF8F3;
+    --butter:#FFDA63;
+    --ink:#15263f;
+    --muted:#5c6f88;
+    --line:#e3eaf2;
+    --white:#ffffff;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+    color:var(--ink);
+    background:#dfe8f1;
+    background-image:radial-gradient(1200px 500px at 50% -120px,#2b6a95 0%,#17395e 35%,#dde7f0 72%);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:0;
+    letter-spacing:-.02em;
+    word-break:keep-all;
+    overflow-x:hidden;
+  }
+  .card{
+    width:100%;
+    max-width:480px;
+    background:var(--ivory);
+    min-height:100vh;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 30px 80px rgba(8,25,48,.28);
+  }
+  @media (min-width:560px){
+    body{padding:28px 16px;align-items:flex-start;}
+    .card{border-radius:30px;min-height:auto;}
+  }
+
+  /* ── HERO ── */
+  .hero{
+    position:relative;
+    background:
+      radial-gradient(420px 240px at 85% -40px,rgba(56,189,248,.28),transparent 70%),
+      radial-gradient(360px 260px at 0% 110%,rgba(0,140,149,.42),transparent 70%),
+      linear-gradient(160deg,#16355c 0%,#142D4E 45%,#0d223d 100%);
+    color:#fff;
+    padding:34px 22px 58px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);
+    background-size:22px 22px;
+    pointer-events:none;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;left:-10%;right:-10%;bottom:-46px;height:90px;
+    background:var(--ivory);
+    border-radius:50% 50% 0 0;
+  }
+  .hero-mark{
+    position:absolute;top:18px;right:18px;
+    display:inline-flex;align-items:center;gap:6px;
+    padding:7px 11px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.24);
+    background:rgba(255,255,255,.08);
+    color:#dcecf8;font-size:11.5px;font-weight:600;
+    cursor:pointer;
+    backdrop-filter:blur(6px);
+    transition:background .2s,transform .15s;
+    z-index:3;
+  }
+  .hero-mark:hover{background:rgba(255,255,255,.16);}
+  .hero-mark:active{transform:scale(.96);}
+  .hero-mark svg{width:13px;height:13px;flex:none;}
+  .brand-shield{
+    width:34px;height:34px;margin:0 auto 14px;display:block;
+    filter:drop-shadow(0 3px 8px rgba(0,0,0,.3));
+  }
+  .photo-wrap{
+    position:relative;
+    width:148px;height:148px;
+    margin:0 auto 16px;
+    z-index:2;
+  }
+  .photo-wrap::before{
+    content:"";
+    position:absolute;inset:-5px;
+    border-radius:50%;
+    background:conic-gradient(from 180deg,var(--sky),#ffffff 40%,var(--butter) 65%,var(--sky));
+    opacity:.95;
+  }
+  .photo-wrap img{
+    position:relative;
+    width:148px;height:148px;
+    border-radius:50%;
+    object-fit:cover;
+    display:block;
+    border:4px solid var(--navy);
+    background:#218cb0;
+  }
+  .badge{
+    position:relative;
+    display:inline-block;
+    padding:5px 16px 6px;
+    border-radius:999px;
+    background:var(--butter);
+    color:#3d2e00;
+    font-weight:900;
+    font-size:13.5px;
+    letter-spacing:.02em;
+    box-shadow:0 4px 14px rgba(0,0,0,.22);
+    z-index:2;
+  }
+  .hero h1{
+    position:relative;
+    margin:12px 0 6px;
+    font-size:29px;
+    font-weight:900;
+    letter-spacing:-.03em;
+    line-height:1.2;
+    z-index:2;
+  }
+  .hero h1 .role{
+    font-size:18px;
+    font-weight:700;
+    color:#a9dcf3;
+    margin-left:4px;
+    letter-spacing:-.02em;
+  }
+  .hero .org{
+    position:relative;
+    margin:0;
+    font-size:13.5px;
+    font-weight:500;
+    color:#c9dcee;
+    line-height:1.55;
+    z-index:2;
+  }
+
+  /* ── SLOGAN ── */
+  .slogan{
+    position:relative;
+    margin:-30px 18px 0;
+    padding:20px 16px 18px;
+    background:var(--white);
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(19,45,78,.10);
+    border:1px solid rgba(20,45,78,.05);
+    z-index:2;
+  }
+  .slogan-main{
+    margin:0;
+    font-family:'Noto Serif KR',serif;
+    font-size:20px;
+    line-height:1.5;
+    color:var(--navy);
+    font-weight:700;
+    letter-spacing:-.04em;
+  }
+  .slogan-main strong{
+    font-weight:900;
+    color:var(--teal);
+    background:linear-gradient(transparent 62%,rgba(255,218,99,.55) 62%);
+    padding:0 2px;
+  }
+  .slogan-sub{
+    display:inline-block;
+    margin:12px 0 0;
+    padding:6px 14px;
+    border-radius:999px;
+    background:#f0f6fa;
+    color:var(--muted);
+    font-size:12.5px;
+    font-weight:600;
+    letter-spacing:-.02em;
+  }
+
+  /* ── CTA ── */
+  .cta{
+    display:flex;flex-direction:column;gap:10px;
+    padding:18px 18px 4px;
+  }
+  .btn{
+    display:flex;align-items:center;gap:12px;
+    min-height:62px;
+    padding:10px 14px;
+    border-radius:16px;
+    text-decoration:none;
+    color:var(--ink);
+    background:var(--white);
+    border:1px solid var(--line);
+    box-shadow:0 3px 10px rgba(19,45,78,.05);
+    transition:transform .12s ease,box-shadow .12s ease,background .2s;
+  }
+  .btn:hover{box-shadow:0 8px 20px rgba(19,45,78,.11);}
+  .btn:active{transform:scale(.98);}
+  .btn .ico{
+    flex:none;width:42px;height:42px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:21px;line-height:1;
+    background:#f1f6fb;
+  }
+  .btn .txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1;text-align:left;}
+  .btn .txt b{font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3;}
+  .btn .txt small{font-size:11.5px;color:var(--muted);font-weight:500;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  .btn .arrow{flex:none;color:#9ab0c7;font-size:20px;font-weight:700;line-height:1;margin-right:2px;}
+
+  .btn-kakao{
+    background:#FEE500;border-color:#f5dc00;
+    box-shadow:0 8px 22px rgba(254,229,0,.32);
+  }
+  .btn-kakao .ico{background:#fff;border-radius:12px;}
+  .btn-kakao .txt b{color:#3b1e1e;}
+  .btn-kakao .txt small{color:#6b5410;}
+  .btn-kakao .arrow{color:#6b5410;}
+
+  .btn-call{
+    background:linear-gradient(135deg,var(--teal) 0%,#0a7f9c 55%,#166a94 100%);
+    border-color:transparent;
+    color:#fff;
+    box-shadow:0 10px 24px rgba(0,140,149,.30);
+  }
+  .btn-call .ico{background:rgba(255,255,255,.16);}
+  .btn-call .txt b{color:#fff;}
+  .btn-call .txt small{color:rgba(255,255,255,.82);}
+  .btn-call .arrow{color:rgba(255,255,255,.7);}
+
+  /* ── SECTION ── */
+  section.block{padding:24px 18px 0;}
+  .sec-head{
+    display:flex;align-items:center;gap:9px;
+    margin:0 0 13px;
+    font-size:15px;font-weight:900;color:var(--navy);
+    letter-spacing:-.03em;
+  }
+  .sec-head::before{
+    content:"";display:block;width:4px;height:16px;border-radius:3px;
+    background:linear-gradient(180deg,var(--sky),var(--teal));
+  }
+  .sec-head small{
+    font-size:11px;font-weight:600;color:#94a6ba;letter-spacing:.04em;margin-left:2px;
+  }
+
+  .timeline{
+    list-style:none;margin:0;padding:4px 4px 4px 6px;
+    position:relative;
+  }
+  .timeline::before{
+    content:"";position:absolute;left:11px;top:12px;bottom:14px;width:2px;
+    background:linear-gradient(180deg,var(--teal) 0%,#bcd7e6 100%);
+    border-radius:2px;opacity:.55;
+  }
+  .timeline li{
+    position:relative;
+    display:flex;gap:14px;
+    padding:0 0 16px 0;
+  }
+  .timeline li:last-child{padding-bottom:2px;}
+  .timeline li::before{
+    content:"";flex:none;width:12px;height:12px;margin-top:5px;
+    border-radius:50%;
+    background:#fff;
+    border:3px solid var(--teal);
+    box-shadow:0 0 0 3px rgba(0,140,149,.10);
+    position:relative;z-index:1;
+  }
+  .timeline .item{min-width:0;flex:1;}
+  .timeline .yr{
+    display:inline-block;
+    padding:2px 8px;margin-bottom:4px;
+    border-radius:6px;
+    background:#e8f4f6;
+    color:var(--teal);
+    font-size:11.5px;font-weight:800;letter-spacing:.01em;
+  }
+  .timeline .yr.navy{background:#e6ecf5;color:var(--navy);}
+  .timeline .yr.butter{background:#fff3cf;color:#8a6300;}
+  .timeline p{margin:0;font-size:14px;font-weight:700;line-height:1.5;color:var(--ink);letter-spacing:-.025em;}
+  .timeline span.sub{display:block;margin-top:2px;font-size:12px;font-weight:500;color:var(--muted);line-height:1.5;}
+
+  .tags{
+    display:flex;flex-wrap:wrap;gap:8px;
+    margin:0;padding:0;list-style:none;
+  }
+  .tags li{
+    display:inline-flex;align-items:center;gap:5px;
+    padding:9px 13px;
+    border-radius:999px;
+    background:var(--white);
+    border:1px solid var(--line);
+    font-size:13px;font-weight:700;color:var(--navy);
+    letter-spacing:-.03em;
+    box-shadow:0 2px 6px rgba(19,45,78,.04);
+  }
+  .tags li::before{
+    content:"";width:5px;height:5px;border-radius:50%;
+    background:var(--sky);
+  }
+
+  /* ── FOOTER ── */
+  footer{
+    margin-top:26px;
+    padding:18px 20px 30px;
+    background:linear-gradient(180deg,#eef3f8 0%,#e4ecf4 100%);
+    border-top:1px solid #dbe5ee;
+    text-align:center;
+  }
+  .foot-brand{
+    display:inline-flex;align-items:center;gap:7px;
+    font-size:12.5px;font-weight:800;color:var(--navy);letter-spacing:-.01em;
+    margin-bottom:8px;
+  }
+  .foot-brand svg{width:16px;height:16px;}
+  footer p{
+    margin:0;font-size:11px;line-height:1.65;color:#71849a;font-weight:500;
+    letter-spacing:-.01em;
+  }
+  footer .legal{
+    margin-top:8px;font-size:10.5px;color:#8b9cb0;
+    line-height:1.6;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);
+    background:rgba(16,35,60,.92);color:#fff;
+    padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;
+    opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;
+    z-index:99;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+</style>
+</head>
+<body>
+<main class="card" aria-label="김다행 휴다행 온라인 명함">
+
+  <header class="hero">
+    <button class="hero-mark" type="button" id="copyLink" aria-label="명함 링크 복사">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+      링크 복사
+    </button>
+
+    <svg class="brand-shield" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <path d="M32 5 9 13v17c0 14 9.7 24 23 29 13.3-5 23-15 23-29V13L32 5z" fill="rgba(56,189,248,.16)" stroke="#38bdf8" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M20 32l8.5 8.5L45 24" stroke="#38bdf8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="photo-wrap">
+      <img src="profile.jpg" alt="김다행 수석팀장 프로필 사진" width="148" height="148">
+    </div>
+
+    <span class="badge">휴다행</span>
+    <h1>김다행 <span class="role">수석팀장</span></h1>
+    <p class="org">(주)메타리치 그랑프리사업부 유성본부 하남지사</p>
+  </header>
+
+  <section class="slogan" aria-label="슬로건">
+    <p class="slogan-main">휴~ 다행이다,<br><strong>보험 들어서 다행이다</strong></p>
+    <p class="slogan-sub">평소에는 유쾌하게, 내 보험에는 진지하게</p>
+  </section>
+
+  <nav class="cta" aria-label="바로가기">
+    <a class="btn btn-kakao" href="https://open.kakao.com/o/sGyW9R5f" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">💬</span>
+      <span class="txt">
+        <b>카카오톡 1:1 오픈채팅</b>
+        <small>궁금한 점을 편하게 물어보세요</small>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="btn btn-call" href="tel:01076705144">
+      <span class="ico" aria-hidden="true">📞</span>
+      <span class="txt">
+        <b>바로 전화 상담</b>
+        <small>010-7670-5144</small>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="btn" href="hudahaeng.vcf" download="hudahaeng.vcf" type="text/vcard">
+      <span class="ico" aria-hidden="true">📇</span>
+      <span class="txt">
+        <b>연락처 저장 (전화번호부)</b>
+        <small>탭 한 번으로 연락처에 저장</small>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="btn" href="https://www.instagram.com/hyu_dahaeng" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">📸</span>
+      <span class="txt">
+        <b>인스타그램 @hyu_dahaeng</b>
+        <small>휴다행의 일상을 보고 싶다면</small>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+
+    <a class="btn" href="https://link.inpock.com/hyudahaeng" target="_blank" rel="noopener">
+      <span class="ico" aria-hidden="true">🔗</span>
+      <span class="txt">
+        <b>링크 모음</b>
+        <small>link.inpock.com/hyudahaeng</small>
+      </span>
+      <span class="arrow" aria-hidden="true">›</span>
+    </a>
+  </nav>
+
+  <section class="block" aria-labelledby="career-title">
+    <h2 class="sec-head" id="career-title">주요 이력 <small>CAREER</small></h2>
+    <ul class="timeline">
+      <li>
+        <div class="item">
+          <span class="yr">2018.03</span>
+          <p>손해보험·생명보험 자격 취득</p>
+          <span class="sub">36개 보험사 비교설계</span>
+        </div>
+      </li>
+      <li>
+        <div class="item">
+          <span class="yr navy">메타리치</span>
+          <p>본사 사내강사 · 수석팀장</p>
+          <span class="sub">강의 100회+ · 누적 수강생 1,000명+</span>
+        </div>
+      </li>
+      <li>
+        <div class="item">
+          <span class="yr butter">방송</span>
+          <p>이데일리TV 「당신의 보장노트」 손해보험 전문 패널</p>
+          <span class="sub">「보험불만제로」 초대 패널</span>
+        </div>
+      </li>
+      <li>
+        <div class="item">
+          <span class="yr navy">홈쇼핑·강의</span>
+          <p>CJ온스타일 GA채널 홈쇼핑 담당</p>
+          <span class="sub">시니어·저출산 외부 강의</span>
+        </div>
+      </li>
+      <li>
+        <div class="item">
+          <span class="yr">경력</span>
+          <p>전직 폭스바겐 수입차 딜러 3년</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="fields-title">
+    <h2 class="sec-head" id="fields-title">전문 분야 <small>EXPERTISE</small></h2>
+    <ul class="tags">
+      <li>보장분석·리모델링</li>
+      <li>실손·건강·암뇌심</li>
+      <li>간병·치매</li>
+      <li>운전자·자동차</li>
+      <li>보험금 청구 지원</li>
+    </ul>
+  </section>
+
+  <footer>
+    <div class="foot-brand">
+      <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 5 9 13v17c0 14 9.7 24 23 29 13.3-5 23-15 23-29V13L32 5z" fill="#142D4E"/><path d="M20 32l8.5 8.5L45 24" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      휴~ 다행이다, 보험 들어서 다행이다
+    </div>
+    <p class="legal">
+      (주)메타리치 그랑프리사업부 유성본부 하남지사 · 보험설계사 김다행 · 등록번호 제20180895060006호
+    </p>
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  (function(){
+    var btn = document.getElementById('copyLink');
+    var toast = document.getElementById('toast');
+    var timer = null;
+    function show(msg){
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function(){ toast.classList.remove('show'); }, 1800);
+    }
+    function copy(text){
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return legacy(text); });
+      }
+      return Promise.resolve(legacy(text));
+    }
+    function legacy(text){
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position='fixed'; ta.style.top='-1000px';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch(e){ return false; }
+    }
+    btn.addEventListener('click', function(){
+      copy('https://hyudahaeng.github.io').then(function(ok){
+        show(ok ? '명함 링크를 복사했어요' : 'https://hyudahaeng.github.io');
+      });
+    });
+  })();
+</script>
+</body>
+</html>
