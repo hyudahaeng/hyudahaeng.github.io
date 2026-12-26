@@ -329,6 +329,101 @@
     background:var(--sky);
   }
 
+  /* ── GALLERY ── */
+  .gallery-note{
+    margin:-4px 0 12px;font-size:12px;font-weight:500;color:var(--muted);letter-spacing:-.01em;
+  }
+  .gallery{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  }
+  .g-item{
+    position:relative;display:block;width:100%;margin:0;padding:0;
+    aspect-ratio:1/1;border:0;border-radius:14px;overflow:hidden;
+    background:#e6edf4;cursor:pointer;
+    -webkit-appearance:none;appearance:none;font:inherit;color:inherit;text-align:left;
+    box-shadow:0 3px 10px rgba(19,45,78,.07);
+    transition:transform .12s ease,box-shadow .15s ease;
+  }
+  .g-item:hover{box-shadow:0 8px 20px rgba(19,45,78,.14);}
+  .g-item:active{transform:scale(.985);}
+  .g-item:focus-visible{outline:2px solid var(--teal);outline-offset:2px;}
+  .g-item.wide{grid-column:1 / -1;aspect-ratio:var(--ar,2) / 1;}
+  .g-item img{
+    position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:cover;object-position:var(--pos,50% 50%);
+    transition:transform .35s ease;
+  }
+  .g-item:hover img{transform:scale(1.035);}
+  .g-item::after{
+    content:"";position:absolute;left:0;right:0;bottom:0;height:58%;
+    background:linear-gradient(180deg,rgba(8,22,43,0) 0%,rgba(8,22,43,.74) 100%);
+    pointer-events:none;
+  }
+  .g-cap{
+    position:absolute;left:10px;right:26px;bottom:8px;z-index:2;
+    color:#fff;font-size:11.5px;font-weight:700;line-height:1.35;letter-spacing:-.02em;
+    text-shadow:0 1px 4px rgba(0,0,0,.45);
+  }
+  .g-item.wide .g-cap{font-size:12.5px;left:13px;bottom:10px;}
+  .g-zoom{
+    position:absolute;top:8px;right:8px;z-index:2;width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(12,31,57,.55);color:#fff;backdrop-filter:blur(4px);
+  }
+  .g-zoom svg{width:13px;height:13px;}
+
+  /* ── LIGHTBOX ── */
+  .lightbox{
+    position:fixed;inset:0;z-index:1000;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(7,18,34,.95);
+    padding:66px 14px 26px;
+    animation:lbIn .18s ease-out;
+  }
+  .lightbox[hidden]{display:none;}
+  @keyframes lbIn{from{opacity:0}to{opacity:1}}
+  .lb-close{
+    position:absolute;top:14px;right:14px;z-index:3;
+    width:42px;height:42px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);
+    color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    -webkit-appearance:none;appearance:none;
+  }
+  .lb-close svg{width:18px;height:18px;}
+  .lb-close:active{background:rgba(255,255,255,.22);}
+  .lb-count{
+    position:absolute;top:23px;left:50%;transform:translateX(-50%);
+    color:#cfe0f0;font-size:12.5px;font-weight:700;letter-spacing:.04em;
+    background:rgba(255,255,255,.08);padding:5px 12px;border-radius:999px;
+    white-space:nowrap;
+  }
+  .lb-fig{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    margin:0;width:100%;max-width:680px;max-height:100%;
+  }
+  .lb-fig img{
+    display:block;max-width:100%;width:auto;height:auto;
+    max-height:calc(100vh - 200px);max-height:calc(100dvh - 200px);
+    border-radius:12px;object-fit:contain;background:#0c1f39;
+    box-shadow:0 18px 50px rgba(0,0,0,.5);
+  }
+  .lb-fig figcaption{
+    margin-top:14px;color:#eaf2fa;font-size:14px;font-weight:700;letter-spacing:-.02em;
+    text-align:center;line-height:1.5;
+  }
+  .lb-nav{
+    position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid rgba(255,255,255,.22);background:rgba(15,36,64,.62);
+    color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;
+    -webkit-appearance:none;appearance:none;backdrop-filter:blur(4px);
+  }
+  .lb-nav:active{background:rgba(56,189,248,.35);}
+  .lb-nav svg{width:20px;height:20px;}
+  .lb-prev{left:8px;}
+  .lb-next{right:8px;}
+  @media (min-width:560px){ .lb-prev{left:24px;} .lb-next{right:24px;} }
+
   /* ── FOOTER ── */
   footer{
     margin-top:26px;
@@ -490,6 +585,73 @@
     </ul>
   </section>
 
+  <section class="block" aria-labelledby="gallery-title">
+    <h2 class="sec-head" id="gallery-title">활동 사진 <small>GALLERY</small></h2>
+    <p class="gallery-note">사진을 탭하면 크게 볼 수 있어요.</p>
+    <div class="gallery" id="gallery">
+      <button class="g-item" type="button" data-caption="휴다행 김다행 · 수석팀장" aria-label="사진 크게 보기: 휴다행 김다행 수석팀장">
+        <img src="photos/photo-1.jpg" width="800" height="1200" loading="lazy" decoding="async" alt="네이비 정장 차림의 김다행 수석팀장 프로필 사진" style="--pos:50% 14%">
+        <span class="g-cap">휴다행 김다행 수석팀장</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item" type="button" data-caption="간병보험·치매보험 강의 현장" aria-label="사진 크게 보기: 간병보험·치매보험 강의 현장">
+        <img src="photos/photo-2.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="강의실에서 간병보험·치매보험 강의를 진행하는 모습">
+        <span class="g-cap">간병·치매보험 강의</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item wide" type="button" data-caption="본사 사내강사 임명식" aria-label="사진 크게 보기: 본사 사내강사 임명식" style="--ar:1.33">
+        <img src="photos/photo-3.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="본사 사내강사 임명식에서 임명장을 받는 모습">
+        <span class="g-cap">본사 사내강사 임명식</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item wide" type="button" data-caption="이데일리TV 「당신의 보장노트」 손해보험 전문 패널" aria-label="사진 크게 보기: 이데일리TV 당신의 보장노트 손해보험 전문 패널" style="--ar:2.16">
+        <img src="photos/photo-4.jpg" width="1200" height="554" loading="lazy" decoding="async" alt="이데일리TV 「당신의 보장노트」 방송에 출연한 화면">
+        <span class="g-cap">이데일리TV 「당신의 보장노트」</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item wide" type="button" data-caption="동네 현장 1:1 보장 상담" aria-label="사진 크게 보기: 동네 현장 1:1 보장 상담" style="--ar:1.78">
+        <img src="photos/photo-5.jpg" width="1200" height="676" loading="lazy" decoding="async" alt="야외 테이블에서 노트북으로 1:1 현장 상담 중인 모습">
+        <span class="g-cap">동네 현장 1:1 상담</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item" type="button" data-caption="대형 강의실 강의 현장" aria-label="사진 크게 보기: 대형 강의실 강의 현장">
+        <img src="photos/photo-6.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="대형 강의실에서 강의를 진행하는 모습">
+        <span class="g-cap">대형 강의실 강의</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item" type="button" data-caption="회의실 1:1 보장 상담" aria-label="사진 크게 보기: 회의실 1:1 보장 상담">
+        <img src="photos/photo-7.jpg" width="1200" height="989" loading="lazy" decoding="async" alt="회의실에서 태블릿으로 1:1 보장 상담 중인 모습" style="--pos:50% 46%">
+        <span class="g-cap">회의실 1:1 보장 상담</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item" type="button" data-caption="소그룹 세미나 현장" aria-label="사진 크게 보기: 소그룹 세미나 현장">
+        <img src="photos/photo-8.jpg" width="1200" height="900" loading="lazy" decoding="async" alt="회의실에서 소그룹 세미나를 진행하는 모습">
+        <span class="g-cap">소그룹 세미나</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item" type="button" data-caption="TA 과정 세미나 현장" aria-label="사진 크게 보기: TA 과정 세미나 현장">
+        <img src="photos/photo-9.jpg" width="1199" height="1200" loading="lazy" decoding="async" alt="TA 과정 세미나에서 강의하는 모습">
+        <span class="g-cap">TA 과정 세미나</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item" type="button" data-caption="강단에서의 강연" aria-label="사진 크게 보기: 강단에서의 강연">
+        <img src="photos/photo-10.jpg" width="970" height="1200" loading="lazy" decoding="async" alt="강단에서 마이크를 잡고 강연하는 모습" style="--pos:50% 26%">
+        <span class="g-cap">강단 마이크 강연</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item" type="button" data-caption="NBN 경제방송 「암 보험」 출연" aria-label="사진 크게 보기: NBN 경제방송 출연">
+        <img src="photos/photo-11.jpg" width="1200" height="1200" loading="lazy" decoding="async" alt="NBN 경제방송 스튜디오에서 출연한 4컷 화면">
+        <span class="g-cap">경제방송 출연</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+      <button class="g-item wide" type="button" data-caption="네이버 인물정보 등재 화면" aria-label="사진 크게 보기: 네이버 인물정보 등재 화면" style="--ar:1.45">
+        <img src="photos/photo-12.jpg" width="1200" height="826" loading="lazy" decoding="async" alt="네이버 인물정보에 등재된 프로필 화면">
+        <span class="g-cap">네이버 인물정보</span>
+        <span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span>
+      </button>
+    </div>
+  </section>
+
   <footer>
     <div class="foot-brand">
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M32 5 9 13v17c0 14 9.7 24 23 29 13.3-5 23-15 23-29V13L32 5z" fill="#142D4E"/><path d="M20 32l8.5 8.5L45 24" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -502,6 +664,23 @@
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="활동 사진 크게 보기" hidden>
+  <div class="lb-count" id="lbCount" aria-live="polite">1 / 12</div>
+  <button class="lb-close" id="lbClose" type="button" aria-label="닫기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  </button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 사진">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+  </button>
+  <figure class="lb-fig">
+    <img id="lbImg" src="" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 사진">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+  </button>
+</div>
 
 <script>
   (function(){
@@ -536,6 +715,71 @@
         show(ok ? '명함 링크를 복사했어요' : 'https://hyudahaeng.github.io');
       });
     });
+  })();
+</script>
+<script>
+  (function(){
+    var items = Array.prototype.slice.call(document.querySelectorAll('#gallery .g-item'));
+    if (!items.length) return;
+    var lb = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lbImg');
+    var lbCap = document.getElementById('lbCap');
+    var lbCount = document.getElementById('lbCount');
+    var btnClose = document.getElementById('lbClose');
+    var btnPrev = document.getElementById('lbPrev');
+    var btnNext = document.getElementById('lbNext');
+    var idx = 0, lastFocus = null;
+
+    function show(i){
+      idx = (i + items.length) % items.length;
+      var btn = items[idx];
+      var thumb = btn.querySelector('img');
+      lbImg.src = thumb.getAttribute('src');
+      lbImg.alt = thumb.getAttribute('alt') || '';
+      lbCap.textContent = btn.getAttribute('data-caption') || '';
+      lbCount.textContent = (idx + 1) + ' / ' + items.length;
+      [idx + 1, idx - 1].forEach(function(n){
+        var nb = items[(n + items.length) % items.length].querySelector('img');
+        var pre = new Image();
+        pre.src = nb.getAttribute('src');
+      });
+    }
+    function open(i){
+      lastFocus = document.activeElement;
+      show(i);
+      lb.hidden = false;
+      document.body.style.overflow = 'hidden';
+      btnClose.focus();
+    }
+    function close(){
+      lb.hidden = true;
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    items.forEach(function(btn, i){
+      btn.addEventListener('click', function(){ open(i); });
+    });
+    btnClose.addEventListener('click', close);
+    btnPrev.addEventListener('click', function(e){ e.stopPropagation(); show(idx - 1); });
+    btnNext.addEventListener('click', function(e){ e.stopPropagation(); show(idx + 1); });
+    lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+    document.addEventListener('keydown', function(e){
+      if (lb.hidden) return;
+      if (e.key === 'Escape' || e.key === 'Esc') close();
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+      else if (e.key === 'ArrowRight') show(idx + 1);
+    });
+    var sx = 0, sy = 0;
+    lb.addEventListener('touchstart', function(e){
+      if (e.touches.length === 1){ sx = e.touches[0].clientX; sy = e.touches[0].clientY; }
+    }, {passive:true});
+    lb.addEventListener('touchend', function(e){
+      if (!sx || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - sx;
+      var dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5){ show(idx + (dx < 0 ? 1 : -1)); }
+      sx = 0; sy = 0;
+    }, {passive:true});
   })();
 </script>
 </body>
