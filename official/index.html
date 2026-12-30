@@ -424,7 +424,7 @@
   .submit-btn:disabled{opacity:.65;cursor:wait;transform:none}
   .submit-btn svg{width:18px;height:18px;flex:none}
   .form-help{margin:10px 0 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.55}
-  .preview-note{
+  .form-note{
     margin:10px 0 0;padding:10px 12px;border-radius:10px;background:#fff8e1;
     border:1px solid #f0dc97;color:#735400;font-size:12.5px;font-weight:600;line-height:1.55;
   }
@@ -841,10 +841,10 @@
         </div>
 
         <noscript>
-          <p class="preview-note">지금 브라우저에서 스크립트가 꺼져 있어요. 아래 이메일이나 카카오톡 오픈채팅으로 문의해 주세요.<br>이메일: hyudahaeng@hyu-official.com</p>
+          <p class="form-note">지금 브라우저에서 스크립트가 꺼져 있어요. 아래 이메일이나 카카오톡 오픈채팅으로 문의해 주세요.<br>이메일: hyudahaeng@hyu-official.com</p>
         </noscript>
 
-        <form id="contactForm" name="contact" action="https://formsubmit.co/hyudahaeng@hyu-official.com" method="POST" novalidate>
+        <form id="contactForm" name="contact" action="mailto:hyudahaeng@hyu-official.com" method="POST" enctype="text/plain" novalidate>
           <!-- FormSubmit 설정 -->
           <input type="hidden" name="_subject" id="fSubject" value="[휴다행 홈페이지] 상담 신청">
           <input type="hidden" name="_template" value="table">
@@ -908,7 +908,6 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
           <p class="form-help" id="formHelp">제출하시면 개인정보 수집·이용에 동의한 것으로 봅니다.</p>
-          <p class="preview-note" id="previewNote">지금은 시안 모드예요. 제출하면 메일 앱으로 보내기 또는 내용 복사로 <b>hyudahaeng@hyu-official.com</b>에 전달할 수 있습니다.</p>
         </form>
       </div>
 
@@ -1040,15 +1039,16 @@
   'use strict';
 
   /* ══════════════════════════════════════════════════════════════
-     상담 폼 설정 — 정식 오픈 시 여기 한 곳만 바꾸면 됩니다.
+     상담 폼 설정 — 전송 방식은 여기 한 곳만 바꾸면 됩니다.
      mode:
-       'preview'    → 시안 단계. 실제 전송 없이 메일 앱(mailto)·내용 복사 안내
+       'direct'     → 기본. 작성한 내용을 메일 앱(mailto)으로 보내거나, 복사해서
+                      카카오톡 등으로 보내도록 안내합니다. (별도 서버 없이 동작)
        'formsubmit' → FormSubmit AJAX로 hyudahaeng@hyu-official.com에 바로 전송
                       (먼저 formsubmit.co에서 이메일 인증/활성화 1회 필요)
        'endpoint'   → endpointUrl(Cloudflare Worker / Google Apps Script 등)로 JSON POST
   ══════════════════════════════════════════════════════════════ */
   var FORM_CONFIG = {
-    mode: 'preview',
+    mode: 'direct',
     email: 'hyudahaeng@hyu-official.com',
     formsubmitUrl: 'https://formsubmit.co/ajax/hyudahaeng@hyu-official.com',
     endpointUrl: ''
@@ -1113,8 +1113,6 @@
   var form = document.getElementById('contactForm');
   var formCard = document.getElementById('formCard');
   var resultPanel = document.getElementById('resultPanel');
-  var previewNote = document.getElementById('previewNote');
-  var formHelp = document.getElementById('formHelp');
   var submitBtn = document.getElementById('submitBtn');
   var submitTxt = document.getElementById('submitTxt');
   var sendError = document.getElementById('sendError');
@@ -1133,12 +1131,6 @@
   var errName = document.getElementById('errName');
   var errPhone = document.getElementById('errPhone');
   var errConsent = document.getElementById('errConsent');
-
-  // 시안 모드 안내 문구는 preview일 때만 보이게
-  if (FORM_CONFIG.mode !== 'preview') {
-    if (previewNote) previewNote.style.display = 'none';
-    if (formHelp) formHelp.textContent = '제출하시면 개인정보 수집·이용에 동의한 것으로 봅니다.';
-  }
 
   function onlyDigits(s){
     var d = (s || '').replace(/\D/g, '');
@@ -1242,7 +1234,7 @@
   }
 
   function showResult(kind, data){
-    // kind: 'preview' | 'sent' | 'failed'
+    // kind: 'direct' | 'sent' | 'failed'
     renderSummary(data);
     resultPanel.classList.toggle('warn', kind === 'failed');
     var title = document.getElementById('resultTitle');
@@ -1266,11 +1258,11 @@
       foot.innerHTML = '메일 앱이 열리지 않으면 <b>내용 복사</b> 후 카카오톡 오픈채팅으로 보내 주셔도 됩니다.';
     } else {
       title.textContent = '상담 신청 내용을 확인해 주세요';
-      lead.textContent = '시안 단계에서는 아직 자동 발송되지 않습니다. 아래 버튼으로 ' + FORM_CONFIG.email + ' 에 보내 주시면 상담이 접수됩니다.';
+      lead.textContent = '아래 [메일 앱으로 보내기]를 누르면 작성하신 상담 내용이 담긴 메일이 열립니다. 메일을 보내 주시면 확인 후 연락드리겠습니다.';
       actions.style.display = '';
       mailtoBtn.style.display = '';
       copyBtn.style.display = '';
-      foot.innerHTML = '정식 오픈 후에는 <b>상담 신청하기</b> 버튼 하나로 <code>' + FORM_CONFIG.email + '</code> 에 바로 접수되도록 연결됩니다.';
+      foot.innerHTML = '메일이 어려우시면 <b>내용 복사</b> 후 카카오톡 오픈채팅으로 보내 주셔도 됩니다. 전화 010-7670-5144';
     }
 
     mailtoBtn.href = 'mailto:' + FORM_CONFIG.email + '?subject=' + encodeURIComponent(buildSubject(data)) + '&body=' + encodeURIComponent(buildBody(data));
@@ -1341,8 +1333,8 @@
     var data = collect();
     if (fSubject) fSubject.value = buildSubject(data);
 
-    if (FORM_CONFIG.mode === 'preview') {
-      showResult('preview', data);
+    if (FORM_CONFIG.mode === 'direct') {
+      showResult('direct', data);
       return;
     }
 
