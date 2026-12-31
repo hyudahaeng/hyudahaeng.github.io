@@ -849,8 +849,8 @@
           <p class="form-note">지금 브라우저에서 스크립트가 꺼져 있어요. 아래 이메일이나 카카오톡 오픈채팅으로 문의해 주세요.<br>이메일: rlaekgod123@gmail.com</p>
         </noscript>
 
-        <form id="contactForm" name="contact" action="https://formsubmit.co/rlaekgod123@gmail.com" method="POST" novalidate>
-          <!-- FormSubmit 설정 -->
+        <form id="contactForm" name="contact" action="https://script.google.com/macros/s/AKfycbySrd89ancntSxej7uuqkkx1H2G58IFPKTVNXA2Dz4SZVVxJLx9LKZpdVs1fZhRN0XK2g/exec" method="POST" novalidate>
+          <!-- action: JS가 꺼진 환경에서도 Google Apps Script 웹 앱으로 바로 보내지도록 둔다 -->
           <input type="hidden" name="_subject" id="fSubject" value="[휴다행 홈페이지] 상담 신청">
           <input type="hidden" name="_template" value="table">
           <input type="hidden" name="_captcha" value="false">
@@ -1050,13 +1050,14 @@
                       카카오톡 등으로 보내도록 안내합니다. (별도 서버 없이 동작)
        'formsubmit' → FormSubmit AJAX로 rlaekgod123@gmail.com에 바로 전송
                       (먼저 formsubmit.co에서 이메일 인증/활성화 1회 필요)
-       'endpoint'   → endpointUrl(Cloudflare Worker / Google Apps Script 등)로 JSON POST
+       'endpoint'   → endpointUrl(Google Apps Script 웹 앱, /exec 주소)로 JSON 문자열을 text/plain POST
+                      (CORS preflight 없이 보내려고 simple request 사용 · 응답 JSON ok===true 확인)
   ══════════════════════════════════════════════════════════════ */
   var FORM_CONFIG = {
-    mode: 'formsubmit',
+    mode: 'endpoint',
     email: 'rlaekgod123@gmail.com',
     formsubmitUrl: 'https://formsubmit.co/ajax/rlaekgod123@gmail.com',
-    endpointUrl: ''
+    endpointUrl: 'https://script.google.com/macros/s/AKfycbySrd89ancntSxej7uuqkkx1H2G58IFPKTVNXA2Dz4SZVVxJLx9LKZpdVs1fZhRN0XK2g/exec'
   };
 
   /* ───────── header ───────── */
@@ -1306,20 +1307,33 @@
 
   function sendEndpoint(data){
     if (!FORM_CONFIG.endpointUrl) return Promise.reject(new Error('endpointUrl이 설정되지 않았습니다.'));
+    // Google Apps Script 웹 앱은 CORS preflight(OPTIONS)를 처리하지 못한다.
+    // 그래서 Content-Type을 text/plain;charset=utf-8 로 보내 preflight 없이 본 요청만 가는
+    // simple request 로 JSON 문자열을 그대로 보낸다. 응답 JSON의 ok === true 일 때만 성공으로 본다.
+    var payload = {
+      '성함': data.name,
+      '연락처': data.phone,
+      '관심분야': data.interest,
+      '문의내용': data.message || '(내용 없음)',
+      '_honey': fHoney ? fHoney.value : '',
+      source: 'hyu-official.com',
+      submittedAt: new Date().toISOString()
+    };
     return fetch(FORM_CONFIG.endpointUrl, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-      body: JSON.stringify({
-        source: 'hyu-official.com',
-        name: data.name,
-        phone: data.phone,
-        interest: data.interest,
-        message: data.message,
-        submittedAt: new Date().toISOString()
-      })
+      headers: {'Content-Type': 'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload),
+      redirect: 'follow'
     }).then(function(res){
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json().catch(function(){ return {}; });
+      return res.text().then(function(txt){
+        var body = null;
+        try { body = JSON.parse(txt); } catch (err) { body = null; }
+        if (!body || body.ok !== true) {
+          throw new Error((body && body.error) || 'unexpected_response');
+        }
+        return body;
+      });
     });
   }
 
