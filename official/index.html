@@ -7,14 +7,19 @@
 <title>휴다행 (HYU) | 보험설계사 김다행 · 메타리치 수석팀장</title>
 <meta name="description" content="휴~ 다행이다, 보험 들어서 다행이다. 평소엔 유쾌하게, 보험은 진지하게. 보험설계사 김다행(휴다행)의 보험 리모델링, 보험금 청구 대행, 가족 보장 설계 상담 안내.">
 <meta name="theme-color" content="#142D4E">
-<link rel="canonical" href="https://hyu-official.com/">
+<link rel="canonical" href="https://hyudahaeng.github.io/official/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="휴다행 (HYU)">
 <meta property="og:title" content="휴다행 (HYU) | 보험설계사 김다행 · 메타리치 수석팀장">
 <meta property="og:description" content="평소엔 유쾌하게, 보험은 진지하게. 기존 보험 점검부터 보험금 청구까지, 보험설계사 김다행이 함께합니다.">
-<meta property="og:url" content="https://hyu-official.com/">
+<meta property="og:url" content="https://hyudahaeng.github.io/official/">
+<meta property="og:image" content="https://hyudahaeng.github.io/official/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="휴다행 (HYU) · 보험설계사 김다행 · 평소엔 유쾌하게, 보험은 진지하게.">
 <meta property="og:locale" content="ko_KR">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hyudahaeng.github.io/official/og-image.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 5 9 13v17c0 14 9.7 24 23 29 13.3-5 23-15 23-29V13L32 5z' fill='%23142D4E'/%3E%3Cpath d='M20 32l8.5 8.5L45 24' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -28,7 +33,7 @@
   "worksFor": {"@type": "Organization", "name": "(주)메타리치 그랑프리사업부 유성본부 하남지사"},
   "telephone": "+82-10-7670-5144",
   "email": "rlaekgod123@gmail.com",
-  "url": "https://hyu-official.com/",
+  "url": "https://hyudahaeng.github.io/official/",
   "sameAs": [
     "https://www.instagram.com/hyu_dahaeng/",
     "https://www.youtube.com/@hyu_dahaeng",
@@ -844,7 +849,7 @@
           <p class="form-note">지금 브라우저에서 스크립트가 꺼져 있어요. 아래 이메일이나 카카오톡 오픈채팅으로 문의해 주세요.<br>이메일: rlaekgod123@gmail.com</p>
         </noscript>
 
-        <form id="contactForm" name="contact" action="mailto:rlaekgod123@gmail.com" method="POST" enctype="text/plain" novalidate>
+        <form id="contactForm" name="contact" action="https://formsubmit.co/rlaekgod123@gmail.com" method="POST" novalidate>
           <!-- FormSubmit 설정 -->
           <input type="hidden" name="_subject" id="fSubject" value="[휴다행 홈페이지] 상담 신청">
           <input type="hidden" name="_template" value="table">
@@ -1048,7 +1053,7 @@
        'endpoint'   → endpointUrl(Cloudflare Worker / Google Apps Script 등)로 JSON POST
   ══════════════════════════════════════════════════════════════ */
   var FORM_CONFIG = {
-    mode: 'direct',
+    mode: 'formsubmit',
     email: 'rlaekgod123@gmail.com',
     formsubmitUrl: 'https://formsubmit.co/ajax/rlaekgod123@gmail.com',
     endpointUrl: ''
@@ -1291,8 +1296,11 @@
       headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
       body: JSON.stringify(payload)
     }).then(function(res){
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.json().catch(function(){ return {}; });
+      return res.json().catch(function(){ return {}; }).then(function(body){
+        var failed = !res.ok || (body && (body.success === false || body.success === 'false'));
+        if (failed) throw new Error((body && body.message) || ('HTTP ' + res.status));
+        return body || {};
+      });
     });
   }
 
